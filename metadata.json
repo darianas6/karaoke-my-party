@@ -1,0 +1,6 @@
+{
+  "name": "Encore",
+  "description": "Live karaoke host and guest queue app with room codes, embedded YouTube karaoke search with duration tracking, party time limits, and duo merging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

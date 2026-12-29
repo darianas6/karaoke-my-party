@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0e0522;
+  --color-surface: #1b0b3a;
+  --color-surface-hover: #291254;
+  --color-line: rgba(255, 168, 224, 0.2);
+  --color-line-strong: rgba(255, 168, 224, 0.34);
+  --color-ink: #fff6fb;
+  --color-ink-muted: #d6c2ea;
+  --color-ink-subtle: #a88ec9;
+  --color-accent: #ff2e97;
+  --color-accent-hover: #ff5cb0;
+  --color-gem: #4fd8ff;
+  --color-star: #ffd86b;
+}
+
+@layer base {
+  html {
+    background-color: #0e0522;
+    color: #fff6fb;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0e0522;
+    background-image:
+      linear-gradient(180deg, rgba(16, 5, 38, 0.78) 0%, rgba(28, 9, 60, 0.74) 48%, rgba(12, 4, 28, 0.86) 100%),
+      url('/assets/aistudio/image_72bac731.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #ff4db2;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #ff4db2;
+    outline-offset: 2px;
+  }
+}
+
+.y2k-card {
+  background: linear-gradient(160deg, rgba(35, 13, 74, 0.84) 0%, rgba(21, 8, 46, 0.88) 100%);
+  border: 1px solid rgba(255, 158, 220, 0.24);
+  box-shadow: 0 12px 36px rgba(9, 2, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.y2k-btn-primary {
+  background: linear-gradient(135deg, #ff2e97 0%, #ff6ec7 55%, #f6339a 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(92, 0, 52, 0.35);
+  box-shadow: 0 6px 20px rgba(255, 46, 151, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.y2k-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 26px rgba(255, 46, 151, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.y2k-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.y2k-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 168, 224, 0.26);
+  color: #fff6fb;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.y2k-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 110, 199, 0.16);
+  border-color: rgba(255, 168, 224, 0.45);
+}
+
+.y2k-input {
+  background: rgba(14, 5, 34, 0.78);
+  border: 1px solid rgba(214, 174, 255, 0.28);
+  color: #fff6fb;
+}
+
+.y2k-input::placeholder {
+  color: #9e82bf;
+}
+
+.y2k-input:focus {
+  border-color: #ff5cb0;
+  box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.2);
+}
+
+.y2k-glow-text {
+  text-shadow: 0 0 20px rgba(255, 77, 178, 0.45), 0 2px 10px rgba(79, 216, 255, 0.2);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle violet-pink scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(14, 5, 34, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 110, 199, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 110, 199, 0.5);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-6deg) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-5px) rotate(4deg) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-star-float {
+  animation: twinkleFloat 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-star-float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

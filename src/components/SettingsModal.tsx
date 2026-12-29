@@ -135,7 +135,7 @@ export function SettingsModal({
                 setCustomFrameUrl(e.target.value);
                 if (frameError) setFrameError(null);
               }}
-              placeholder="https://example.com/my-party-frame.png"
+              placeholder="Paste a PNG or JPG image link"
               className="y2k-input min-h-[42px] w-full rounded-xl px-3.5 text-sm"
             />
             {frameError ? (

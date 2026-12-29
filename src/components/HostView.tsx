@@ -58,6 +58,7 @@ export function HostView({
   const [copiedCode, setCopiedCode] = useState(false);
   const [savingTheme, setSavingTheme] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [manualAddReset, setManualAddReset] = useState(0);
   const [pendingDuplicate, setPendingDuplicate] = useState<{
     video: YouTubeSearchResult;
     duplicate: DuplicateMatchInfo;
@@ -307,6 +308,7 @@ export function HostView({
                 onHoverDuration={setProjectedAdd}
                 title="Host manual add"
                 compact
+                resetSignal={manualAddReset}
               />
             </div>
 
@@ -413,6 +415,8 @@ export function HostView({
               pendingDuplicate.extraNames
             );
             onRoomUpdate(res.room);
+            setProjectedAdd(0);
+            setManualAddReset((n) => n + 1);
             setPendingDuplicate(null);
           }}
           onForceSeparate={async () => {
@@ -432,6 +436,8 @@ export function HostView({
             });
             if (res.status === 'added') {
               onRoomUpdate(res.room);
+              setProjectedAdd(0);
+              setManualAddReset((n) => n + 1);
               setPendingDuplicate(null);
             } else if (res.status === 'full' || res.status === 'already_in_queue') {
               setActionError(res.message);

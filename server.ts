@@ -640,11 +640,11 @@ async function start(): Promise<void> {
   }
 
   server.listen(port, '0.0.0.0', () => {
-    console.log(`Encore server listening on http://localhost:${port}`);
+    console.log(`Karaoke My Party server listening on http://localhost:${port}`);
   });
 }
 
 start().catch((err) => {
-  console.error('Failed to start Encore server:', err);
+  console.error('Failed to start Karaoke My Party server:', err);
   process.exit(1);
 });

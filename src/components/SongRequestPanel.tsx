@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Lock, Search, Users, Plus, Loader2 } from 'lucide-react';
 import type {
   DuplicateMatchInfo,
@@ -36,6 +36,7 @@ interface SongRequestPanelProps {
   onHoverDuration?: (seconds: number) => void;
   title?: string;
   compact?: boolean;
+  resetSignal?: number;
 }
 
 export function SongRequestPanel({
@@ -51,6 +52,7 @@ export function SongRequestPanel({
   onHoverDuration,
   title = 'Request a karaoke song',
   compact = false,
+  resetSignal = 0,
 }: SongRequestPanelProps) {
   const [query, setQuery] = useState('');
   const [singerName, setSingerName] = useState('');
@@ -61,6 +63,23 @@ export function SongRequestPanel({
   const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addingId, setAddingId] = useState<string | null>(null);
+
+  const resetSearchState = () => {
+    setQuery('');
+    setResults([]);
+    setHasSearched(false);
+    setError(null);
+    setSingerName('');
+    setExtraNames('');
+    setPartySize(1);
+    onHoverDuration?.(0);
+  };
+
+  useEffect(() => {
+    if (resetSignal > 0 && askSingerName) {
+      resetSearchState();
+    }
+  }, [resetSignal, askSingerName]);
 
   const effectiveGuestId =
     askSingerName && resolveSingerId && singerName.trim()
@@ -334,9 +353,7 @@ export function SongRequestPanel({
                         askSingerName ? trimmedSinger : undefined
                       );
                       if (added && askSingerName) {
-                        setSingerName('');
-                        setExtraNames('');
-                        setPartySize(1);
+                        resetSearchState();
                       }
                     } finally {
                       setAddingId(null);

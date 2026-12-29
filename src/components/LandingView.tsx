@@ -211,41 +211,60 @@ export function LandingView({
 
               {mode === 'how' ? (
                 <div className="space-y-5 animate-fade-in">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                      How It Works
+                      Welcome to Karaoke My Party
                     </p>
                     <h2 className="font-display text-2xl font-semibold text-white">
-                      Three simple steps to run your night
+                      Your live karaoke stage and shared song queue
                     </h2>
+                    <p className="text-sm leading-relaxed text-[#d6c2ea]">
+                      Karaoke My Party turns one big screen into the main karaoke stage while guests request songs straight from their phones—no extra downloads, no clipboards, and no lost turns.
+                    </p>
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-4">
-                      <p className="font-mono text-xs font-semibold text-pink-300 tabular-nums">01</p>
-                      <h3 className="mt-0.5 font-display text-base font-semibold text-white">
-                        Search &amp; time every track
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#d6c2ea]">
-                        Type any song and artist or paste a YouTube link. Karaoke My Party finds embeddable karaoke videos, reads the exact length, and plays them right inside your themed frame.
-                      </p>
+                  <div className="space-y-2.5">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-pink-300">
+                      Main features
+                    </h3>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-3.5">
+                        <p className="text-sm font-semibold text-white">Live phone queue</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#d6c2ea]">
+                          Guests join with a room code or QR scan to search YouTube karaoke tracks and add songs in real time.
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-3.5">
+                        <p className="text-sm font-semibold text-white">Themed stage frames</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#d6c2ea]">
+                          Pick No Theme, Birthday, Garden, K-Pop, or Rock and Roll before starting—each with playful singer-intro puns.
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-3.5">
+                        <p className="text-sm font-semibold text-white">Smart party time cap</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#d6c2ea]">
+                          Tracks played and queued minutes together (1–8 hrs) and pauses new requests once the night fills up.
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-3.5">
+                        <p className="text-sm font-semibold text-white">Mutual duo &amp; group merges</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#d6c2ea]">
+                          When guests pick the same song, both sides can agree to team up—adding zero extra time to the queue.
+                        </p>
+                      </div>
                     </div>
-                    <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-4">
-                      <p className="font-mono text-xs font-semibold text-sky-300 tabular-nums">02</p>
-                      <h3 className="mt-0.5 font-display text-base font-semibold text-white">
-                        Lock the night at your cap
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#d6c2ea]">
-                        Track the running sum of passed songs and queued tracks. Once the room reaches your party limit, new requests pause automatically.
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-200">
+                      Where to start
+                    </h3>
+                    <div className="space-y-2 rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-4 text-sm leading-relaxed text-[#d6c2ea]">
+                      <p>
+                        <span className="font-semibold text-white">Hosting a party:</span> Select <span className="font-medium text-pink-200">Host Room</span> at the top, pick a room name and time limit, and open the stage. Share your room code or QR code, choose your theme right under the screen, add any songs manually if you&apos;d like, and hit <span className="font-medium text-white">Start Party</span> when everyone is ready.
                       </p>
-                    </div>
-                    <div className="rounded-2xl border border-pink-300/20 bg-[#110427]/65 p-4">
-                      <p className="font-mono text-xs font-semibold text-amber-200 tabular-nums">03</p>
-                      <h3 className="mt-0.5 font-display text-base font-semibold text-white">
-                        Turn duplicate picks into duos
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#d6c2ea]">
-                        When two guests pick the same song, both sides get asked to merge into a duo or group — adding zero extra minutes to the queue.
+                      <p>
+                        <span className="font-semibold text-white">Joining as a singer:</span> Click <span className="font-medium text-sky-200">Join a Room</span>, enter your host&apos;s room code, pick how many are singing, enter your singer or group name, and search for your song.
                       </p>
                     </div>
                   </div>
